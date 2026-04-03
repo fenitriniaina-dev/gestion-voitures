@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Suggérer une voiture{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h3 class="mb-0">Suggérer une nouvelle voiture</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="nom" class="form-label">Votre nom *</label>
+                        <input type="text" class="form-control" id="nom" name="nom" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Votre email *</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="marque" class="form-label">Marque *</label>
+                            <input type="text" class="form-control" id="marque" name="marque" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="modele" class="form-label">Modèle *</label>
+                            <input type="text" class="form-control" id="modele" name="modele" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="commentaire" class="form-label">Commentaire / Description</label>
+                        <textarea class="form-control" id="commentaire" name="commentaire" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <small>Votre suggestion sera examinée par notre équipe avant d'être ajoutée au catalogue.</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Envoyer la suggestion</button>
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

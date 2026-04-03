@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Administration{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Administration</h1>
+        
+        <ul class="nav nav-tabs mb-4" id="adminTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="suggestions-tab" data-bs-toggle="tab" data-bs-target="#suggestions" type="button" role="tab">
+                    Suggestions ({{ suggestions|length }})
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="voitures-tab" data-bs-toggle="tab" data-bs-target="#voitures" type="button" role="tab">
+                    Voitures ({{ voitures|length }})
+                </button>
+            </li>
+        </ul>
+        
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="suggestions" role="tabpanel">
+                {% if suggestions %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Visiteur</th>
+                                <th>Marque</th>
+                                <th>Modèle</th>
+                                <th>Commentaire</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for suggestion in suggestions %}
+                            <tr>
+                                <td>{{ suggestion.date_suggestion.strftime('%d/%m/%Y') }}</td>
+                                <td>
+                                    {{ suggestion.nom_visiteur }}<br>
+                                    <small>{{ suggestion.email }}</small>
+                                </td>
+                                <td>{{ suggestion.marque }}</td>
+                                <td>{{ suggestion.modele }}</td>
+                                <td>{{ suggestion.commentaire[:50] }}{% if suggestion.commentaire|length > 50 %}...{% endif %}</td>
+                                <td>
+                                    {% if suggestion.statut == 'en_attente' %}
+                                    <span class="badge bg-warning">En attente</span>
+                                    {% elif suggestion.statut == 'approuve' %}
+                                    <span class="badge bg-success">Approuvé</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Rejeté</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if suggestion.statut == 'en_attente' %}
+                                    <a href="{{ url_for('approuver_suggestion', id=suggestion.id) }}" class="btn btn-success btn-sm">Approuver</a>
+                                    <a href="{{ url_for('rejeter_suggestion', id=suggestion.id) }}" class="btn btn-danger btn-sm">Rejeter</a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">Aucune suggestion pour le moment.</div>
+                {% endif %}
+            </div>
+            
+            <div class="tab-pane fade" id="voitures" role="tabpanel">
+                {% if voitures %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Marque</th>
+                                <th>Modèle</th>
+                                <th>Année</th>
+                                <th>Prix</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for voiture in voitures %}
+                            <tr>
+                                <td>{{ voiture.id }}</td>
+                                <td>{{ voiture.marque }}</td>
+                                <td>{{ voiture.modele }}</td>
+                                <td>{{ voiture.annee }}</td>
+                                <td>{{ "%.2f"|format(voiture.prix) }} €</td>
+                                <td>
+                                    <a href="{{ url_for('voiture_detail', id=voiture.id) }}" class="btn btn-info btn-sm">Voir</a>
+                                    <a href="{{ url_for('supprimer_voiture', id=voiture.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette voiture ?')">Supprimer</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">Aucune voiture dans le catalogue.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

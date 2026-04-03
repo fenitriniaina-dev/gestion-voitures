@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Toutes les voitures{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h1>Notre collection de voitures</h1>
+        
+        <form method="GET" class="row g-3 mt-3">
+            <div class="col-auto">
+                <input type="text" name="marque" class="form-control" placeholder="Filtrer par marque" value="{{ request.args.get('marque', '') }}">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+                <a href="{{ url_for('voitures') }}" class="btn btn-secondary">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
+    
+    <div class="row">
+        {% for voiture in voitures %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ voiture.marque }} {{ voiture.modele }}</h5>
+                    <p class="card-text">
+                        <strong>Année:</strong> {{ voiture.annee }}<br>
+                        <strong>Prix:</strong> {{ "%.2f"|format(voiture.prix) }} €<br>
+                        <strong>Carburant:</strong> {{ voiture.carburant }}
+                    </p>
+                    <a href="{{ url_for('voiture_detail', id=voiture.id) }}" class="btn btn-primary">Voir détails</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                Aucune voiture trouvée.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

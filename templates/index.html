@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mb-5">
+        <h1>Bienvenue sur Gestion Voitures</h1>
+        <p class="lead">Découvrez notre collection de voitures ou suggérez-en de nouvelles !</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 mb-4">
+        <h2>Dernières voitures ajoutées</h2>
+        <hr>
+    </div>
+    
+    {% for voiture in voitures %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ voiture.marque }} {{ voiture.modele }}</h5>
+                <p class="card-text">
+                    <strong>Année:</strong> {{ voiture.annee }}<br>
+                    <strong>Prix:</strong> {{ "%.2f"|format(voiture.prix) }} €<br>
+                    <strong>Carburant:</strong> {{ voiture.carburant }}
+                </p>
+                <a href="{{ url_for('voiture_detail', id=voiture.id) }}" class="btn btn-primary">Voir détails</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            Aucune voiture disponible pour le moment. Ajoutez-en via les suggestions !
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <a href="{{ url_for('voitures') }}" class="btn btn-success btn-lg">Voir toutes les voitures</a>
+        <a href="{{ url_for('suggestion') }}" class="btn btn-info btn-lg">Suggérer une voiture</a>
+    </div>
+</div>
+{% endblock %}

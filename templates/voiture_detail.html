@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ voiture.marque }} {{ voiture.modele }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>{{ voiture.marque }} {{ voiture.modele }}</h1>
+        <hr>
+        
+        <div class="mb-3">
+            <h5>Informations générales</h5>
+            <ul class="list-unstyled">
+                <li><strong>Année:</strong> {{ voiture.annee }}</li>
+                <li><strong>Prix:</strong> {{ "%.2f"|format(voiture.prix) }} €</li>
+                <li><strong>Carburant:</strong> {{ voiture.carburant }}</li>
+                <li><strong>Date d'ajout:</strong> {{ voiture.date_ajout.strftime('%d/%m/%Y') }}</li>
+            </ul>
+        </div>
+        
+        <div class="mb-3">
+            <h5>Description</h5>
+            <p>{{ voiture.description or 'Aucune description disponible.' }}</p>
+        </div>
+        
+        <a href="{{ url_for('voitures') }}" class="btn btn-secondary">Retour à la liste</a>
+    </div>
+</div>
+{% endblock %}
